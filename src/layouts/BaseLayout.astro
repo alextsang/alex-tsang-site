@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import { content, site, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+  path: 'home' | 'about';
+  title?: string;
+  description?: string;
+}
+
+const { lang, path, title, description } = Astro.props;
+const t = content[lang];
+
+const homeHref = lang === 'zh' ? '/' : '/en/';
+const aboutHref = lang === 'zh' ? '/about' : '/en/about';
+const switchHref = lang === 'zh'
+  ? (path === 'home' ? '/en/' : '/en/about')
+  : (path === 'home' ? '/' : '/about');
+
+const pageTitle = title ?? t.meta.title;
+const pageDescription = description ?? t.meta.description;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://alex-tsang.pages.dev').href;
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-Hant' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_HK' : 'en_US'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="zh-Hant" href={lang === 'zh' ? canonical : new URL(switchHref, Astro.site ?? 'https://alex-tsang.pages.dev').href} />
+    <link rel="alternate" hreflang="en" href={lang === 'en' ? canonical : new URL(switchHref, Astro.site ?? 'https://alex-tsang.pages.dev').href} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href={homeHref} aria-label={site.name}>{site.name}<span>.</span></a>
+
+        <nav class="nav-links" aria-label={lang === 'zh' ? '主選單' : 'Main navigation'}>
+          <a class:list={['nav-link', { 'is-active': path === 'home' }]} href={homeHref} aria-current={path === 'home' ? 'page' : undefined}>{t.nav.home}</a>
+          <a class:list={['nav-link', { 'is-active': path === 'about' }]} href={aboutHref} aria-current={path === 'about' ? 'page' : undefined}>{t.nav.about}</a>
+          <span class="nav-link nav-link--soon" aria-disabled="true">{t.nav.blog}<span class="soon">{t.nav.soon}</span></span>
+          <span class="nav-link nav-link--soon" aria-disabled="true">{t.nav.portfolio}<span class="soon">{t.nav.soon}</span></span>
+          <a class="nav-link" href={`mailto:${site.email}`}>{t.nav.contact}</a>
+        </nav>
+
+        <a class="lang-switch" href={switchHref} hreflang={lang === 'zh' ? 'en' : 'zh-Hant'} aria-label={t.langSwitch.aria}>{t.langSwitch.label}</a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}.</span>
+        <span><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a> &nbsp;·&nbsp; {t.footer.built}</span>
+      </div>
+    </footer>
+  </body>
+</html>

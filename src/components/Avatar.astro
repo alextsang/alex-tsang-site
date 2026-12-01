@@ -1,0 +1,17 @@
+---
+import { site, type Lang } from '../i18n/content';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<div class="avatar-panel">
+  <div class="avatar-frame">
+    {site.avatar
+      ? <img src={site.avatar} alt={site.name} width="264" height="264" />
+      : <span class="avatar-initials" aria-label={site.name}>{site.initials}</span>}
+  </div>
+  {!site.avatar && (
+    <p class="avatar-caption">{lang === 'zh' ? '頭像即將上傳' : 'Portrait coming soon'}</p>
+  )}
+</div>

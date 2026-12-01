@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { content, site } from '../i18n/content';
+
+const t = content.zh;
+---
+
+<BaseLayout lang="zh" path="about">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{t.about.eyebrow}</p>
+      <h1>{t.about.title}</h1>
+      <blockquote class="page-quote">{t.about.quote}</blockquote>
+      <p class="page-lead">{t.about.intro}</p>
+    </div>
+  </section>
+
+  <section class="split wrap">
+    <div>
+      <h2>{t.about.journeyTitle}</h2>
+      {t.about.journey.map((item) => (
+        <div class="list-item">
+          <span class="list-index">{item.index}</span>
+          <div>
+            <div class="list-title">{item.role}</div>
+            <p class="list-detail">{item.detail}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div>
+      <h2>{t.about.focusTitle}</h2>
+      {t.about.focus.map((item) => (
+        <div class="list-item">
+          <div>
+            <div class="list-title">{item.title}</div>
+            <p class="list-detail">{item.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="cta-band">
+      <div>
+        <h2>{t.about.closingTitle}</h2>
+        <p>{t.about.closingText}</p>
+      </div>
+      <a class="btn btn-primary" href={`mailto:${site.email}`}>{t.about.closingCta}</a>
+    </section>
+  </div>
+</BaseLayout>
