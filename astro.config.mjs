@@ -1,7 +1,9 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // CF_PAGES_URL 由 Cloudflare Pages 在建置時自動注入，日後綁定自訂網域無需改碼。
-  site: process.env.CF_PAGES_URL ?? 'https://alex-tsang.pages.dev',
+  // 正式站點使用自訂網域；CF_PAGES_URL 在 Pages build 時會指向 pages.dev，
+  // 會令 canonical/hreflang 指錯地方，因此不再優先使用。
+  // 如需為預覽環境覆寫，可在 build 時設定 SITE_URL。
+  site: process.env.SITE_URL ?? 'https://alextsanghk.com',
   output: 'static',
 });
